@@ -8,7 +8,7 @@
 
 **Three.js　 /　 WebGL 2　 /　 Web Audio**　　·　　03:19　　·　　24 个镜头
 
-[在线体验](https://wen-lan.github.io/forget-it-cloudlight/)　·　[云海片段 MP4](docs/assets/cloudlight.mp4)　·　[制作手记](MAKING-OF.md)　·　[部署说明](PUBLISH.md)
+[在线体验](https://wen-lan.github.io/forget-it-cloudlight/)　·　[云海片段 MP4](docs/assets/cloudlight.mp4)　·　[创作提示词](prompts/README.md)　·　[制作手记](MAKING-OF.md)　·　[部署说明](PUBLISH.md)
 
 </div>
 
@@ -41,6 +41,16 @@
 
 使用文件夹按钮或拖放文件。先导入本地音频，再导入 SRT 或 LRC 字幕。文件在本机处理。仓库保留了数字时间轴。导入匹配的双语时间轴时，反复段的 32 个起唱点会逐词显示。其他字幕按时间自动分组。
 
+## 创作提示词
+
+从[总提示词](prompts/README.md)开始，或把某个镜头的指令单独复制到自己的项目里。
+
+| 想了解什么 | 从这里开始 |
+| --- | --- |
+| 为什么留下清晰的伞，却把女孩变成短横线？ | [创作原话选摘](prompts/ORIGINAL.md) |
+| 从站台到云海，镜头怎么接？ | [24 镜分镜表与回看链接](prompts/DIRECTOR.md) |
+| 怎样分工、修正穿帮并检查逐词字幕？ | [工作室分工与单项修订提示词](prompts/WORKSHOP.md) |
+
 ## 构建与测试
 
 首页是静态文件，直接发布 `docs/` 即可。修改 3D 源码后，在仓库根目录使用 Node.js 18 或更高版本和 npm。测试还需要桌面 Google Chrome。
@@ -66,4 +76,4 @@ npm --prefix source/studio test
 
 灵感来自ロクデナシ《点線》收录曲《forget it》，词曲、编曲为 Guiano。本项目与艺人及铁路运营方无隶属关系。请只导入自己有权使用的素材。
 
-构建文件保留 Three.js 的 MIT 许可。字体子集附有[版权声明](source/studio/art/type-notice.txt)和 [SIL Open Font License](source/studio/art/type-OFL.txt)。本仓库未为其余素材或项目代码另行授予开源许可。
+[`prompts/` 中的原创提示词文字](prompts/LICENSE.md)按 CC BY 4.0 共享。构建文件保留 Three.js 的 MIT 许可。字体子集附有[版权声明](source/studio/art/type-notice.txt)和 [SIL Open Font License](source/studio/art/type-OFL.txt)。本仓库未为其余素材或项目代码另行授予开源许可。
