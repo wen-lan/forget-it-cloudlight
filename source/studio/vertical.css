@@ -1,0 +1,35 @@
+/* 1920 x 1080 reference units. Layout is shared by the display and the
+   supersampled glyph plates used when rendering the offline negative. */
+@font-face{font-family:NightMincho;font-weight:400;src:url(data:font/woff2;base64,%%MINCHO%%) format('woff2')}
+@font-face{font-family:NightKana;font-weight:350;src:url(data:font/woff2;base64,%%KANA%%) format('woff2')}
+#lines{position:fixed;left:0;top:0;bottom:0;width:100%;height:100%;pointer-events:none;text-align:left;text-shadow:none}
+#lines>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.verse{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ink{
+  position:absolute;left:0;top:0;margin:0;padding:0;width:max-content;height:max-content;
+  writing-mode:vertical-rl;text-orientation:mixed;white-space:pre;
+  font-family:NightMincho,"Noto Serif JP","Yu Mincho",serif;
+  font-weight:400;font-synthesis:none;letter-spacing:.142em;line-height:1.1;
+  color:#fff;transform-origin:50% 0;
+  text-shadow:0 1px 2.5px #04091d,0 2px 5px #030b21ed,0 1px 14px #000a23ed,0 0 22px #000522b8,0 0 8px #ddf6ff80,0 0 21px #a2d6ff5e;
+  -webkit-font-smoothing:antialiased;
+}
+.verse .ink{text-rendering:geometricPrecision}
+.verse .ink.ray{mix-blend-mode:screen}
+.ink.jp{ -webkit-text-stroke:.24px rgba(255,255,255,.87) }
+.ink.cn{ -webkit-text-stroke:.16px rgba(230,245,255,.69) }
+.ink.cn{font-family:NightKana,"Noto Sans SC","Microsoft Yahei Light",sans-serif;font-weight:350;letter-spacing:.17em;color:rgba(242,250,255,.9);text-shadow:0 0 2px #000719,0 1px 4px #040925,0 0 8px #03091f,0 0 18px #010824cc,0 0 17px #80c8ff66}
+.ink.title,.ink.latin,.ink.artist{writing-mode:horizontal-tb;text-orientation:mixed;text-align:center}
+.ink.title,.ink.latin{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:.012em;line-height:1.32;font-kerning:normal}
+.ink.artist{letter-spacing:.38em;text-indent:.38em;color:#e0edff;line-height:1.4}
+.ink.latin{letter-spacing:.036em;color:#f1f7ff}
+.ink.kanji{letter-spacing:.02em}
+.ink.single.cn{letter-spacing:.28em}
+.ink.mood0{--flare:185,230,255}
+.ink.mood1{--flare:255,208,166}
+.ink.mood2{--flare:198,196,255}
+.ink.mood3{--flare:255,223,164}
+.ink.single.kanji{text-shadow:0 0 3px #001029,0 2px 9px #020922,0 0 20px #110e2c,0 0 9px rgba(var(--flare),.48),0 0 26px rgba(var(--flare),.5)}
+.ink.ray{width:26px;height:114px;transform-origin:50% 0;background:radial-gradient(ellipse 12px 18px at center,rgba(var(--flare),.69),transparent)}
+.ink.ray::before,.ink.ray::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(var(--flare),.35) 24%,white 50%,rgba(var(--flare),.63) 56%,transparent);clip-path:polygon(49% 0,51% 0,55% 47%,66% 50%,55% 53%,51% 100%,49% 100%,45% 53%,34% 50%,45% 47%)}
+.ink.ray::after{width:3px;height:26px;top:44px;left:11.5px;transform:rotate(90deg)}

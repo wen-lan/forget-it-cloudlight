@@ -1,0 +1,197 @@
+:root {
+  color-scheme: dark;
+  --paper: #fffaf1;
+  --gold: #ffdaa0;
+  --gutter: clamp(30px, 5.5vw, 124px);
+  font: 16px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0a1329;
+  color: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p, h1, h2, dl { margin: 0 }
+a, button {
+  color: inherit; font: inherit; cursor: pointer; padding: 0; text-decoration: none;
+  border: 0; background: none; -webkit-tap-highlight-color: transparent;
+  transition: color .2s, background-color .25s, border-color .25s, transform .25s;
+}
+a:focus-visible, button:focus-visible { outline-offset: 5px; outline: 2px solid var(--gold) }
+svg {
+  height: 21px; width: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
+.stage {
+  isolation: isolate; position: relative;
+  min-height: 100vh; min-height: 100svh;
+  padding: max(env(safe-area-inset-top), 4.7vh) var(--gutter) max(env(safe-area-inset-bottom), 6vh);
+  display: grid; grid-template-rows: auto 1fr auto;
+}
+.scenery, .scenery img, .scenery:after { position: absolute; inset: 0; width: 100%; height: 100% }
+.scenery { overflow: hidden; z-index: -1 }
+.scenery img { object-fit: cover; opacity: 0; transition: opacity .8s ease }
+.scenery img.current { opacity: 1 }
+.scenery:after {
+  content: ""; background:
+    linear-gradient(0deg, rgba(4,10,25,.95), rgba(5,12,30,.49) 18%, transparent 44%, transparent 75%, rgba(5,12,30,.62)),
+    linear-gradient(90deg, rgba(4,10,27,.88), rgba(4,11,30,.60) 25%, rgba(4,12,31,.14) 53%, transparent 76%);
+}
+header, nav, .signature, nav button, .actions, .actions a, footer, .strip, .scene span,
+.controls, .controls button, .counter, .bar, .close { display: flex; align-items: center }
+header, .bar { justify-content: space-between }
+.signature { gap: 13px }
+.signature b {
+  font: 500 23px/1.1 "Songti SC", "SimSun", serif; letter-spacing: .18em;
+  text-shadow: 0 2px 6px #0a102a88;
+}
+.signature span {
+  font: 500 11px/1.25 "Segoe UI", Arial, sans-serif; letter-spacing: .31em;
+  text-transform: uppercase; border-left: 1px solid #ffffff59; padding-left: 17px;
+}
+nav { gap: 27px }
+nav button { gap: 9px; min-height: 40px; font-size: 14px; letter-spacing: .09em }
+#expand { padding-left: 25px; position: relative }
+#expand:before { content: ""; position: absolute; left: 0; height: 16px; border-left: 1px solid #fff6 }
+nav button:hover, .close:hover, .scene:hover strong, .scene:hover span { color: var(--gold) }
+.intro { align-self: center; width: fit-content; padding: 7vh 0 6vh; text-shadow: 0 2px 18px #01081778 }
+.artist { display: flex; align-items: center; gap: 16px; color: var(--gold); font-size: 15px; letter-spacing: .3em }
+.artist:before { content: ""; width: 33px; height: 1px; background: currentColor }
+.artist span { width: 4px; height: 4px; background: currentColor; transform: rotate(45deg) }
+h1 {
+  margin: .02em 0 0 -.035em; padding-right: .07em;
+  font: italic 400 clamp(94px,min(10.6vw,19vh),190px)/1.06 Georgia, "Times New Roman", serif;
+  letter-spacing: -.046em; word-spacing: .065em; color: #fffdf7;
+}
+.subtitle {
+  font: 400 clamp(18px,1.6vw,28px)/1.6 "Songti SC", "SimSun", serif;
+  margin-top: max(11px,1.75vh); letter-spacing: .25em;
+}
+.actions { gap: 16px; margin-top: clamp(26px,5.5vh,60px); text-shadow: none }
+.actions a {
+  border-radius: 30px; justify-content: center; gap: 13px; padding: 0 25px;
+  height: 52px; font-size: 15px; letter-spacing: .04em; font-weight: 500;
+}
+.watch { color: #121c34; background: var(--paper) }
+.watch svg { width: 18px; height: 18px; stroke: none; fill: currentColor }
+.watch small { opacity: .68; font: 12px/1.25 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums }
+.watch:hover { background: var(--gold); transform: translateY(-2px) }
+.enter, .controls button { backdrop-filter: blur(12px); background: #0c183a55; border: 1px solid #ffffff78 }
+.enter svg { width: 17px; height: 17px }
+.enter:hover, .controls button:hover { border-color: var(--paper); background-color: #ffffff25 }
+footer { gap: clamp(18px,2.1vw,40px) }
+.strip { gap: clamp(8px,1vw,18px) }
+.strip button {
+  position: relative; width: clamp(82px,8vw,154px); aspect-ratio: 16/9;
+  background: #0a1122; border-radius: 4px;
+}
+.strip img {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
+  opacity: .64; transition: opacity .35s;
+}
+.strip button:after {
+  content: ""; position: absolute; inset: 0; border: 1px solid #ffffff3d;
+  border-radius: inherit; transition: all .3s; pointer-events: none;
+}
+.strip button[aria-pressed=true]:after { border-color: var(--gold); inset: -4px; border-radius: 7px }
+.strip button:hover img, .strip button[aria-pressed=true] img { opacity: 1 }
+.scene { padding-left: clamp(18px,2.1vw,40px); border-left: 1px solid #ffffff45 }
+.scene strong { display: block; font-size: 16px; letter-spacing: .12em; font-weight: 500 }
+.scene span { margin-top: 3px; gap: 6px; font-size: 12px; color: #dde7f8ce; letter-spacing: .06em }
+.scene time, .counter { font-variant-numeric: tabular-nums }
+.scene svg { width: 13px; height: 13px }
+.controls { margin-left: auto; gap: 12px }
+.counter { font-size: 13px; letter-spacing: .1em; gap: 12px; margin-right: 14px; color: #d2ddf1aa }
+.counter span { color: var(--paper) }
+.counter i { width: 4.6vw; background: linear-gradient(to right, var(--gold) var(--pos,20%), #ffffff44 0); height: 1px }
+.controls button, .close { width: 44px; height: 44px; border-radius: 50%; justify-content: center }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  margin: auto; border: 1px solid #b6d6ff36; border-radius: 14px; padding: 0;
+  background: #101a31; color: var(--paper); box-shadow: 0 30px 120px #0007;
+  max-width: 94vw; max-height: 92vh; max-height: 92dvh;
+}
+dialog::backdrop { background: #030919c7; backdrop-filter: blur(12px) }
+.bar { height: 56px; padding: 0 8px 0 22px; font-size: 14px; letter-spacing: .1em }
+.bar small { color: #acbad1; letter-spacing: .06em; padding-left: 12px }
+#cinema { width: min(1260px, 94vw, calc((92vh - 58px) * 16 / 9)); background: #070e1e }
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #000 }
+#fallback { text-align: center; font-size: 14px; padding: 12px }
+#fallback a { color: var(--gold); text-decoration: underline }
+#notes { width: 510px }
+#notes img { width: 100%; display: block; height: clamp(100px,23vh,194px); object-fit: cover }
+.note-body { padding: 24px 30px 30px }
+.note-body h2 { font: 400 24px/1.6 "Songti SC","SimSun",serif; letter-spacing: .08em }
+.note-body p, .note-body dl { font-size: 14px; line-height: 1.9; color: #dde7f6; margin-top: 12px }
+.note-body dl { display: grid; grid-template-columns: auto 1fr; padding-top: 16px; border-top: 1px solid #ffffff29; gap: 4px 18px; margin-top: 18px }
+dt { color: var(--gold); letter-spacing: .15em }
+dd { margin: 0 }
+@media (max-width: 1040px) {
+  .counter { display: none }
+  .actions a { height: 48px; font-size: 14px; gap: 9px; padding: 0 18px }
+}
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  footer { display: grid; grid-template-columns: 1fr auto; row-gap: 18px }
+  .strip { grid-column: 1/-1; grid-row: 2; gap: 2.6%; width: min(660px,100%) }
+  .strip button { width: 17.92% }
+  .scene { border: none; padding-left: 0; display: flex; align-items: baseline; gap: 14px }
+  .controls { gap: 10px }
+  .controls button { width: 40px; height: 40px }
+  .scenery img { object-position: var(--focus,62%) center }
+}
+@media (max-aspect-ratio: 1/1) {
+  .stage { padding-top: max(24px,env(safe-area-inset-top)); padding-bottom: max(5vh,env(safe-area-inset-bottom)) }
+  .intro { align-self: end; padding: 23vh 0 clamp(32px,7vh,84px) }
+  .scenery img { height: 75%; object-position: var(--focus,66%) center }
+  .scenery:after { background: linear-gradient(0deg,#080f22 0%,#080f22 25%,#080f22d9 36%,#080f2255 53%,#080f2200 68%,#080f22ab 100%) }
+  .signature span { display: none }
+}
+@media (max-width: 620px) {
+  :root { --gutter: 6.2vw }
+  .signature { gap: 9px }
+  .signature b { font-size: 19px }
+  .signature img { width: 31px; height: 31px }
+  nav { gap: 15px }
+  nav button { font-size: 13px; gap: 6px }
+  #expand { padding-left: 15px }
+  .artist { font-size: 12px; gap: 10px }
+  h1 { font-size: clamp(67px,19vw,96px) }
+  .subtitle { font-size: 16px; margin-top: 9px; letter-spacing: .22em }
+  .actions { gap: 10px; margin-top: 26px }
+  .actions a { padding: 0 16px; height: 45px; font-size: 13px; gap: 7px }
+  .watch small { display: none }
+  .actions svg { width: 15px; height: 15px }
+  .scene strong { font-size: 14px }
+  .scene span { margin: 0; gap: 4px }
+  .note-body { padding: 20px }
+}
+@media (max-width: 370px) {
+  .actions a { padding: 0 11px; font-size: 12px }
+  .scene { gap: 8px }
+  .scene strong { letter-spacing: .04em }
+  .controls { gap: 6px }
+  .controls button { width: 35px; height: 35px }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .stage { padding-top: 16px; padding-bottom: 22px }
+  .intro { padding-bottom: 26px }
+  .actions { margin-top: 17px }
+  .scenery img { height: 70% }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .stage { padding-top: 3vh; padding-bottom: 5vh }
+  .intro { padding: 3vh 0 }
+  h1 { font-size: 16vh }
+  .artist { font-size: 11px }
+  .subtitle { margin-top: 3px; font-size: 14px }
+  .actions { margin-top: 3vh }
+  .actions a { height: 38px; font-size: 12px; gap: 7px }
+  .actions small, .counter, .signature span { display: none }
+  footer { display: flex; gap: 16px }
+  .scene { display: block; padding: 0; border: 0 }
+  .scene strong { font-size: 13px }
+  .scene span { font-size: 11px; margin-top: 0 }
+  .strip { width: 48%; gap: 3% }
+  .strip button { width: 17.6% }
+  .controls button { height: 35px; width: 35px }
+}
+@media (prefers-reduced-motion: reduce) { *, *:after { transition: none !important } }
+@media (scripting: none) { nav, footer { display: none } }

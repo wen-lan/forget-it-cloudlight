@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1329">
+  <meta name="description" content="《Forget It｜云灯》· 一部从吉祥寺雨夜驶入云海的 Three.js 互动音乐短片。观看 1080p60 云海片段，或走进完整的 3D 雨夜。">
+  <title>forget it ｜ 云灯 · 雨夜吉祥寺与夜行电车</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./assets/night.jpg">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <main class="stage">
+    <div class="scenery" aria-hidden="true">
+      <img class="current" src="./assets/night.jpg" alt="" fetchpriority="high">
+    </div>
+    <header>
+      <div class="signature">
+        <img src="./assets/mark.svg" width="37" height="37" alt="">
+        <b>云灯</b><span lang="en">Cloudlight</span>
+      </div>
+      <nav aria-label="工具">
+        <button id="about" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+          作品信息
+        </button>
+        <button id="expand" hidden aria-label="进入全屏" title="进入全屏">
+          <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="artist" lang="ja">ロクデナシ<span></span>点線</p>
+      <h1 id="title" lang="en">forget it</h1>
+      <p class="subtitle">雨夜吉祥寺与夜行电车</p>
+      <div class="actions">
+        <a class="watch" href="./assets/cloudlight.mp4" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><path d="M6 4q0-1.9 1.6-1l13 8q1.65 1 0 2l-13 8Q6 22 6 20Z"/></svg>
+          播放云海片段 <small>00:28</small>
+        </a>
+        <a class="enter" href="./experience/index.html">
+          进入 3D 作品
+          <svg viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="strip" role="group" aria-label="切换场景预览">
+        <button data-name="夜行中央线" data-time="35.8" aria-label="夜行中央线" aria-pressed="true"><img src="./assets/night.jpg" alt=""></button>
+        <button data-name="雨中路口" data-time="52.6" aria-label="雨中路口" aria-pressed="false"><img src="./assets/crossing.jpg" alt=""></button>
+        <button data-name="弁天堂的灯" data-time="85.1" aria-label="弁天堂的灯" aria-pressed="false"><img src="./assets/bridge.jpg" alt=""></button>
+        <button data-name="云海列车" data-time="113.7" aria-label="云海列车" aria-pressed="false"><img src="./assets/cloud.jpg" alt=""></button>
+        <button data-name="月下湖岸" data-time="146.3" aria-label="月下湖岸" aria-pressed="false"><img src="./assets/moon.jpg" alt=""></button>
+      </div>
+      <a class="scene" href="./experience/index.html#t=35.8" aria-live="polite" aria-atomic="true">
+        <strong>夜行中央线</strong>
+        <span>从 <time>00:35</time> 进入 <svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></span>
+      </a>
+      <div class="controls">
+        <div class="counter" aria-hidden="true"><span>01</span><i></i>05</div>
+        <button id="prev" aria-label="上一幕" title="上一幕（←）"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button id="next" aria-label="下一幕" title="下一幕（→）"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </footer>
+    <noscript><p>请启用 JavaScript 使用完整的 3D 作品。云海片段可直接播放。</p></noscript>
+  </main>
+
+  <dialog id="cinema" aria-label="云海列车视频片段">
+    <div class="bar">
+      <span>云海列车 <small>环境音 &nbsp; · &nbsp; 1080p &nbsp; / &nbsp; 60 fps</small></span>
+      <button class="close" aria-label="关闭视频" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" poster="./assets/poster.jpg" aria-label="云海片段，配雨声与列车声"></video>
+    <p id="fallback" hidden>浏览器无法播放此视频。<a href="./assets/cloudlight.mp4" download>下载 MP4</a></p>
+  </dialog>
+
+  <dialog id="notes" aria-labelledby="notes-title">
+    <div class="bar">
+      <span>作品信息</span>
+      <button class="close" aria-label="关闭作品信息" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <img src="./assets/window.jpg" alt="车厢内的吊环与窗外紫红色的云海" loading="lazy">
+    <div class="note-body">
+      <h2 id="notes-title">忘却之前，车窗之外</h2>
+      <p>吉祥寺站台的积水里，灯光被雨打碎。便利店窗边还留着两罐咖啡。再抬头时，电车已驶入云海。</p>
+      <p>这部非官方互动短片以<span lang="ja">ロクデナシ</span>的《forget it》为灵感。完整作品约 3 分 19 秒，采用 Three.js、WebGL 2 和 Web Audio 实时呈现。建议使用已开硬件加速的桌面浏览器。</p>
+      <dl>
+        <dt>灵感</dt><dd lang="ja">forget it　·　ロクデナシ《点線》</dd>
+        <dt>声音</dt><dd>合成雨声与铁轨声。可导入本地音频。</dd>
+        <dt>视角</dt><dd>数字键 1–5 切换机位，空格播放或暂停</dd>
+        <dt>字幕</dt><dd>导入 SRT 或 LRC 后按 C 切换语言</dd>
+        <dt>画面</dt><dd>H 隐藏界面，F 切换全屏</dd>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>

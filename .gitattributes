@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.mp4 binary
+*.woff2 binary
+docs/experience/index.html -diff linguist-generated=true
+docs/assets/*.jpg -diff linguist-generated=true
